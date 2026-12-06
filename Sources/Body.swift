@@ -8,12 +8,6 @@
 
 import Foundation
 
-/// Performs a reference-equality against two Body instances.
-/// Returns true iff lhs === rhs
-public func ==(lhs: Body, rhs: Body) -> Bool {
-    return lhs === rhs
-}
-
 /// Represents a soft body on the world
 public final class Body: Equatable {
     /// List of edges on the body
@@ -1065,5 +1059,11 @@ extension Body {
         pointMasses[index].position = position
 
         _bitmasksStale = true
+    }
+
+    /// Performs a reference-equality against two Body instances.
+    /// Returns true iff lhs === rhs
+    public static func ==( lhs: Body, rhs: Body) -> Bool {
+        return lhs === rhs
     }
 }

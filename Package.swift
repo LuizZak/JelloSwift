@@ -1,5 +1,4 @@
 // swift-tools-version:5.0
-
 import PackageDescription
 
 let package = Package(
@@ -8,10 +7,14 @@ let package = Package(
         .library(name: "JelloSwift", targets: ["JelloSwift"])
     ],
     targets: [
-        .target(name: "JelloSwift",
-                dependencies: [],
-                path: "Sources"),
-        .testTarget(name: "JelloSwiftTests",
-                    dependencies: ["JelloSwift"])
+        .target(
+            name: "JelloSwift",
+            dependencies: [],
+            path: "Sources"
+        ),
+        .testTarget(
+            name: "JelloSwiftTests",
+            dependencies: ["JelloSwift"]
+        )
     ]
 )

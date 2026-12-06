@@ -9,8 +9,7 @@
 /// Specifies a rest distance for a body joint or sprint.
 /// Distances can either be fixed by a distance, or ranged so forces only apply
 /// when distance is outside a tolerance range.
-public enum RestDistance: ExpressibleByFloatLiteral, ExpressibleByIntegerLiteral {
-
+public enum RestDistance: Codable, Sendable, BitwiseCopyable, ExpressibleByFloatLiteral, ExpressibleByIntegerLiteral {
     /// Fixed distance
     case fixed(JFloat)
 
@@ -106,32 +105,6 @@ public enum RestDistance: ExpressibleByFloatLiteral, ExpressibleByIntegerLiteral
             return .fixed(d * 2)
         case let .ranged(min, max):
             return .ranged(min: min * min, max: max * max)
-        }
-    }
-}
-
-extension RestDistance: Codable {
-    public init(from decoder: Decoder) throws {
-        var container = try decoder.unkeyedContainer()
-
-        let first = try container.decode(JFloat.self)
-
-        if container.isAtEnd {
-            self = .fixed(first)
-        } else {
-            self = try .ranged(min: first, max: container.decode(JFloat.self))
-        }
-    }
-
-    public func encode(to encoder: Encoder) throws {
-        var container = encoder.unkeyedContainer()
-
-        switch self {
-        case .fixed(let value):
-            try container.encode(value)
-        case let .ranged(min, max):
-            try container.encode(min)
-            try container.encode(max)
         }
     }
 }

@@ -9,7 +9,6 @@
 public typealias Bitmask = UInt
 
 extension Bitmask {
-    
     /// Initializes a new bitmask with a range of bits on (1).
     ///
     /// - Parameters:
@@ -22,9 +21,9 @@ extension Bitmask {
         self = 0
         self.setBitsOn(offset: offset, count: count)
     }
-    
+
     /// Sets a range of bits on on this bitmask.
-    /// 
+    ///
     /// Overwrites any previously set values.
     ///
     /// - Parameters:
@@ -35,10 +34,10 @@ extension Bitmask {
     @inlinable
     public mutating func setBitsOn(offset: Int, count: Int) {
         let mask = Bitmask(bitPattern: ~0) >> Bitmask(Bitmask.bitWidth - count)
-        
+
         self = mask << Bitmask(offset > 0 ? offset - 1 : 0)
     }
-    
+
     /// Sets the nth bit at `index` to on (1)
     @inlinable
     @discardableResult
@@ -46,7 +45,7 @@ extension Bitmask {
         self |= 1 << Bitmask(index > 0 ? index - 1 : 0)
         return self
     }
-    
+
     /// Sets the nth bit at `index` to off (0)
     @inlinable
     @discardableResult

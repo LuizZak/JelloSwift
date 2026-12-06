@@ -8,8 +8,7 @@
 
 /// Represents information about the collision response behavior between two
 /// bodies
-public struct MaterialPair {
-
+public struct MaterialPair: Sendable {
     /// Whether the collision between the two bodies should happen
     public var collide = true
 
@@ -21,7 +20,7 @@ public struct MaterialPair {
 
     /// A function to call and utilize as a collision filter when figuring out
     /// whether the two bodies should collide
-    public var collisionFilter: (_ info: BodyCollisionInformation, _ normalVelocity: JFloat) -> (Bool)
+    public var collisionFilter: @Sendable (_ info: BodyCollisionInformation, _ normalVelocity: JFloat) -> (Bool)
 
     public init() {
         collide = true
@@ -34,6 +33,7 @@ public struct MaterialPair {
 /// The default collision filter. Always returns true, so all collisions passed
 /// through it are approved
 @inlinable
+@Sendable
 public func defaultCollisionFilter(
     _ info: BodyCollisionInformation,
     normalVelocity: JFloat

@@ -7,8 +7,7 @@
 //
 
 /// Contains information about the edge of a body
-public struct BodyEdge: Codable {
-
+public struct BodyEdge: Codable, Sendable, BitwiseCopyable {
     /// The index of the edge on the body
     public var edgeIndex = 0
 

@@ -9,7 +9,7 @@
 import Foundation
 
 /// Represents a 2D vector
-public struct Vector2: VectorRepresentable, Equatable, CustomStringConvertible, Codable {
+public struct Vector2: VectorRepresentable, Equatable, CustomStringConvertible, Codable, Sendable, BitwiseCopyable {
 
     /// A zeroed-value Vector2
     public static let zero = Vector2(x: 0, y: 0)

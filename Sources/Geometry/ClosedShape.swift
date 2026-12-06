@@ -14,7 +14,7 @@ import Foundation
 /// Do note that points must be added in a counter-clockwise fashion, since the
 /// points are represented in an Euclidean space where the y-axis grows upwards,
 /// as opposed to screen space where the y-axis grows down.
-public struct ClosedShape: Codable, Equatable, ExpressibleByArrayLiteral {
+public struct ClosedShape: Codable, Equatable, ExpressibleByArrayLiteral, Sendable {
     public typealias Element = Vector2
 
     public var localVertices: [Vector2] = []

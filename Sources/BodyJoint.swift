@@ -8,7 +8,6 @@
 
 /// Base class for joints which unites two separate bodies
 open class BodyJoint: Equatable {
-
     /// Gets the first link that contains information about the first body linked
     /// by this joint
     public final let bodyLink1: JointLink

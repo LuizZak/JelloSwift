@@ -10,11 +10,11 @@ import XCTest
 @testable import JelloSwift
 
 class BodyTests: XCTestCase {
-    
+
     func testPointNormalsNotANumber() {
         // Tests the Body doesn't evaluate nan for point normals for edges
         // that are exactly overlapping one another
-        
+
         // Make a shape with two parallel edges overlapping
         // Looks roughly like this:
         //  .___.__.
@@ -29,11 +29,11 @@ class BodyTests: XCTestCase {
             shape.addVertex(x: 0.5, y: 0)
             shape.addVertex(x: 0, y: 1)
         }
-        
+
         let body = Body(world: nil, shape: shape)
-        
+
         body.updateEdgesAndNormals()
-        
+
         for point in body.pointMasses {
             XCTAssertFalse(point.normal.x.isNaN)
             XCTAssertFalse(point.normal.y.isNaN)

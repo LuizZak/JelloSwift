@@ -8,8 +8,7 @@
 
 /// Represents an internal spring inside a soft body object, and keeps points
 /// close together
-public struct InternalSpring: Codable {
-
+public struct InternalSpring: Codable, Sendable, BitwiseCopyable {
     /// First point-mass of the spring.
     /// It's contained in the same body as `pointMassB`.
     public let pointMassA: Int
@@ -131,7 +130,7 @@ public struct InternalSpring: Codable {
 ///
 /// Plasticity permanently affects a spring's rest length by modifying it
 /// when its length is stretched beyond a certain limit.
-public struct SpringPlasticity: Codable {
+public struct SpringPlasticity: Codable, Sendable, BitwiseCopyable {
     /// Ratio (of resting distance vs actual length) before plasticity starts
     /// to change the resting length of the spring, deforming it permanently.
     public var yieldRatio: JFloat = 0.3

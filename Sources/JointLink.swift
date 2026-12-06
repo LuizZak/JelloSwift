@@ -36,7 +36,7 @@ public protocol JointLink {
 }
 
 /// The type of joint link of a BodyJointLink class
-public enum LinkType: Int, Codable {
+public enum LinkType: Int, Codable, Sendable, BitwiseCopyable {
     /// Specifies that the joint links at the whole body, relative to the center
     case body
 

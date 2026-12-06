@@ -151,7 +151,7 @@ public final class World {
     }
 
     /// Sets a user function to call when 2 bodies of the given materials collide.
-    public func setMaterialPairFilterCallback(_ a: Int, b: Int, filter: @escaping (BodyCollisionInformation, JFloat) -> (Bool)) {
+    public func setMaterialPairFilterCallback(_ a: Int, b: Int, filter: @Sendable @escaping (BodyCollisionInformation, JFloat) -> (Bool)) {
         if a >= 0 && a < materialCount && b >= 0 && b < materialCount {
             materialPairs[a][b].collisionFilter = filter
             materialPairs[b][a].collisionFilter = filter
@@ -396,7 +396,7 @@ public final class World {
         return result
     }
 
-    /// Updates the world by a specific timestep.
+    /// Updates the world by a specific time step.
     /// This method performs body point mass force/velocity/position simulation,
     /// and collision detection & resolving.
     ///

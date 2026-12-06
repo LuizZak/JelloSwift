@@ -1,7 +1,7 @@
 import Foundation
 
 /// Represents a 2D vector
-public struct Vector3: Equatable, CustomStringConvertible, Codable {
+public struct Vector3: Equatable, CustomStringConvertible, Codable, Sendable, BitwiseCopyable {
 
     /// A zeroed-value Vector3
     public static let zero: Self = Vector3(x: 0, y: 0, z: 0)

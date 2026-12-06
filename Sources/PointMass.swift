@@ -7,7 +7,7 @@
 //
 
 /// Specifies a point mass that composes a body
-public struct PointMass: Codable, VectorRepresentable {
+public struct PointMass: Codable, VectorRepresentable, Sendable, BitwiseCopyable {
     /// The mass of this point mass.
     /// Leave this value always `> 0` to maintain consistency on the simulation,
     /// unless the point is supposed to be fixed.

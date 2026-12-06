@@ -1,7 +1,7 @@
 import Foundation
 
 /// Plain 3-row 3-column Matrix with real components.
-public struct Matrix3x3: CustomStringConvertible {
+public struct Matrix3x3: CustomStringConvertible, Sendable, BitwiseCopyable {
     public typealias Scalar = JFloat
 
     /// Returns a 3x3 [identity matrix].

@@ -14,7 +14,7 @@ public protocol CollisionObserver: AnyObject {
     ///
     /// - Parameter infos: The information for the collisions
     func bodiesDidCollide(_ infos: [BodyCollisionInformation])
-    
+
     /// Called to notify that the given body collision information has exceeded
     /// a minimum specified penetration threshold.
     /// When this happens, the collision is ignored and dropped from the resolve
@@ -23,12 +23,11 @@ public protocol CollisionObserver: AnyObject {
 }
 
 public extension CollisionObserver {
-    
     func bodiesDidCollide(_ infos: [BodyCollisionInformation]) {
-        
+
     }
-    
+
     func bodyCollision(_ info: BodyCollisionInformation, didExceedPenetrationThreshold penetrationThreshold: JFloat) {
-        
+
     }
 }

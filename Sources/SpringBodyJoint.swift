@@ -8,7 +8,6 @@
 
 /// Represents a joint that links two joint links with spring forces
 open class SpringBodyJoint: BodyJoint {
-
     /// The spring coefficient for this spring body joint
     public var springCoefficient: JFloat
 

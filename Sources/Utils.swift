@@ -13,7 +13,6 @@ public func clamp<T: Comparable>(_ value: T, minimum: T, maximum: T) -> T {
 }
 
 extension Comparable {
-
     /// Clamps a value so it's always `>= minimum` and `<= maximum`
     func clamped(minimum: Self, maximum: Self) -> Self {
         return clamp(self, minimum: minimum, maximum: maximum)
@@ -21,7 +20,6 @@ extension Comparable {
 }
 
 extension Sequence {
-
     // MARK: Helper collection searching methods
 
     /// Returns the last item in the sequence that when passed through `compute`
