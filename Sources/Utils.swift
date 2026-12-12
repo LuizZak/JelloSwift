@@ -19,67 +19,14 @@ extension Comparable {
     }
 }
 
-extension Sequence {
-    // MARK: Helper collection searching methods
-
-    /// Returns the last item in the sequence that when passed through `compute`
-    /// returns true.
-    /// Returns nil if no item was found
-    func last(where compute: (Iterator.Element) -> Bool) -> Iterator.Element? {
-        var last: Iterator.Element?
-        for item in self {
-            if compute(item) {
-                last = item
-            }
-        }
-
-        return last
-    }
-
-    // MARK: Helper collection checking methods
-
-    /// Returns true if any of the elements in this sequence return true when
-    /// passed through `compute`.
-    /// Succeeds fast on the first item that returns true
-    func any(where compute: (Iterator.Element) -> Bool) -> Bool {
-        for item in self {
-            if compute(item) {
-                return true
-            }
-        }
-
-        return false
-    }
-
-    /// Returns true if all of the elements in this sequence return true when
-    /// passed through `compute`.
-    /// Fails fast on the first item that returns false
-    func all(where compute: (Iterator.Element) -> Bool) -> Bool {
-        for item in self {
-            if !compute(item) {
-                return false
-            }
-        }
-
-        return true
-    }
-}
-
 extension RangeReplaceableCollection where Iterator.Element: Equatable {
     /// Removes a given element from this collection, using the element's
     /// equality check to determine the first match to remove
     mutating func remove(_ object: Iterator.Element) {
         guard !isEmpty else { return }
 
-        var index = startIndex
-
-        while index != endIndex {
-            defer { index = self.index(after: index) }
-
-            if self[index] == object {
-                remove(at: index)
-                return
-            }
+        if let index = firstIndex(of: object) {
+            remove(at: index)
         }
     }
 }
@@ -89,15 +36,8 @@ extension RangeReplaceableCollection {
     mutating func remove(where compute: (Iterator.Element) throws -> Bool) rethrows {
         guard !isEmpty else { return }
 
-        var index = startIndex
-
-        while index != endIndex {
-            defer { index = self.index(after: index) }
-
-            if try compute(self[index]) {
-                remove(at: index)
-                return
-            }
+        if let index = try firstIndex(where: compute) {
+            remove(at: index)
         }
     }
 }

@@ -632,38 +632,38 @@ public final class World {
             let massSum = A.mass + b2MassSum
 
             // Amount to move each party of the collision
-            let Amove: JFloat
-            let Bmove: JFloat
+            let aMove: JFloat
+            let bMove: JFloat
 
             // Static detection - when one of the parties is static, the other
             // should move the total amount of the penetration
             if A.mass.isInfinite {
-                Amove = 0
-                Bmove = info.penetration + 0.001
+                aMove = 0
+                bMove = info.penetration + 0.001
             } else if b2MassSum.isInfinite {
-                Amove = info.penetration + 0.001
-                Bmove = 0
+                aMove = info.penetration + 0.001
+                bMove = 0
             } else {
-                Amove = info.penetration * (b2MassSum / massSum)
-                Bmove = info.penetration * (A.mass / massSum)
+                aMove = info.penetration * (b2MassSum / massSum)
+                bMove = info.penetration * (A.mass / massSum)
             }
 
             if A.mass.isFinite {
-                bodyA.setPosition(A.position + info.normal * Amove, ofPointMassAt: info.bodyApm)
+                bodyA.setPosition(A.position + info.normal * aMove, ofPointMassAt: info.bodyApm)
             }
 
             if B1.mass.isFinite {
-                bodyB.setPosition(B1.position - info.normal * (Bmove * b1inf), ofPointMassAt: info.bodyBpmA)
+                bodyB.setPosition(B1.position - info.normal * (bMove * b1inf), ofPointMassAt: info.bodyBpmA)
             }
             if B2.mass.isFinite {
-                bodyB.setPosition(B2.position - info.normal * (Bmove * b2inf), ofPointMassAt: info.bodyBpmB)
+                bodyB.setPosition(B2.position - info.normal * (bMove * b2inf), ofPointMassAt: info.bodyBpmB)
             }
 
             if relDot <= 0.0001 && (A.mass.isFinite || b2MassSum.isFinite) {
-                let AinvMass: JFloat = A.mass.isInfinite ? 0 : 1.0 / A.mass
-                let BinvMass: JFloat = b2MassSum.isInfinite ? 0 : 1.0 / b2MassSum
+                let aInvMass: JFloat = A.mass.isInfinite ? 0 : 1.0 / A.mass
+                let bInvMass: JFloat = b2MassSum.isInfinite ? 0 : 1.0 / b2MassSum
 
-                let jDenom: JFloat = AinvMass + BinvMass
+                let jDenom: JFloat = aInvMass + bInvMass
                 let elas: JFloat = 1 + material.elasticity
 
                 let j: JFloat = -((relVel * elas) • info.normal) / jDenom
@@ -755,7 +755,6 @@ public final class World {
 
 // MARK: - Relaxation
 public extension World {
-
     /// Relaxes all bodies in this simulation so they match a more approximate
     /// rest shape once simulation starts.
     ///

@@ -159,8 +159,7 @@ public final class ShapeMatchComponent: BodyComponent {
 
 /// Creator for the Shape Match component
 public struct ShapeMatchComponentCreator: BodyComponentCreator, Codable {
-
-    public static var bodyComponentClass: BodyComponent.Type = ShapeMatchComponent.self
+    public var bodyComponentClass: BodyComponent.Type { ShapeMatchComponent.self }
 
     /// Whether the shape matching is on - turning on shape matching will make
     /// the soft body try to maintain its original shape as specified by its

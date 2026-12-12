@@ -269,8 +269,7 @@ public final class SpringComponent: BodyComponent {
 
 /// Creator for the Spring component
 public struct SpringComponentCreator: BodyComponentCreator, Codable {
-
-    public static var bodyComponentClass: BodyComponent.Type = SpringComponent.self
+    public var bodyComponentClass: BodyComponent.Type { SpringComponent.self }
 
     /// Whether the shape matching is on - turning on shape matching will make
     /// the soft body try to maintain its original shape as specified by its

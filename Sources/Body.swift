@@ -365,7 +365,7 @@ public final class Body: Equatable {
         pointMasses[index].mass = mass
 
         // Re-evaluate whether body is static
-        isStatic = pointMasses.any { $0.mass.isInfinite }
+        isStatic = pointMasses.contains(where: \.mass.isInfinite)
     }
 
     /// Sets the mass for all the point masses from a list of masses.
@@ -378,7 +378,7 @@ public final class Body: Equatable {
         }
 
         // Re-evaluate whether body is static
-        isStatic = pointMasses.any { $0.mass.isInfinite }
+        isStatic = pointMasses.contains(where: \.mass.isInfinite)
     }
 
     /// Sets the position and angle of the body manually.

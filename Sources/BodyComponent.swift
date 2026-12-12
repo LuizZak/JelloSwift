@@ -36,9 +36,9 @@ extension BodyComponent {
 
 /// Used to create body components into the body
 public protocol BodyComponentCreator {
-    static var bodyComponentClass: BodyComponent.Type { get }
+    var bodyComponentClass: BodyComponent.Type { get }
 
-    /// Creates and attaches the component to a given body
+    /// Creates and attaches the component to a given body.
     func attach(to body: Body)
 
     /// Performs post-attachment configurations to a body.
@@ -47,9 +47,9 @@ public protocol BodyComponentCreator {
 }
 
 public extension BodyComponentCreator {
-    /// Creates and attaches the component to a given body
+    /// Creates and attaches the component to a given body.
     func attach(to body: Body) {
-        body.addComponent(ofType: type(of: self).bodyComponentClass)
+        body.addComponent(ofType: bodyComponentClass)
 
         prepareBodyAfterComponent(body)
     }

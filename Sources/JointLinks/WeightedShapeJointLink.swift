@@ -162,7 +162,7 @@ open class WeightedShapeJointLink: JointLink {
     }
 
     /// An entry for a weighted shape joint link.
-    public struct PointMassEntry {
+    public struct PointMassEntry: Sendable {
         /// The index of the point mass on its original body.
         public var index: Int
 

@@ -94,7 +94,9 @@
             "aabb",
             "exodiusstudios",
             "msvc",
+            "relaxable",
             "swiftpm",
+            "timestep",
             "xctest"
         ],
 
